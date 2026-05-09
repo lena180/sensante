@@ -177,3 +177,80 @@ print("\nProbabilités par classe :")
 for classe, proba in zip(model_loaded.classes_, probas):
     bar = '#' * int(proba * 30)
     print(f"{classe:8s} : {proba:.1%} {bar}")
+#exercice 1
+importances = model.feature_importances_
+for name, imp in sorted(zip(feature_cols, importances),
+key=lambda x: x[1], reverse=True):
+    print(f" {name:20s} : {imp:.3f}")
+
+#exercice2,tester avec 3 patients fictifs
+
+# Recharger le modèle et les encodeurs
+model_loaded = joblib.load("../models/model.pkl")
+le_sexe_loaded = joblib.load("../models/encoder_sexe.pkl")
+le_region_loaded = joblib.load("../models/encoder_region.pkl")
+
+# Définir les 3 patients fictifs
+patients_fictifs = [
+    {
+        "nom": "Ali Ba(jeune sans symptomes)",
+        "age": 17,
+        "sexe": "M",
+        "temperature": 37.0,
+        "tension_sys": 120,
+        "toux": False,
+        "fatigue": False,
+        "maux_tete": False,
+        "region": "Dakar"
+    },
+    {
+        "nom": "Fatou Diop(adulte avec forte fievre)",
+        "age": 35,
+        "sexe": "F",
+        "temperature": 40.2,
+        "tension_sys": 105,
+        "toux": False,
+        "fatigue": True,
+        "maux_tete": True,
+        "region": "Thiès"
+    },
+    {
+        "nom": "Mamadou Kassé(agé avec toux)",
+        "age": 68,
+        "sexe": "M",
+        "temperature": 38.5,
+        "tension_sys": 145,
+        "toux": True,
+        "fatigue": True,
+        "maux_tete": False,
+        "region": "Saint-Louis"
+    }
+]
+
+for p in patients_fictifs:
+    # Encoder les catégories
+    sexe_enc = le_sexe_loaded.transform([p["sexe"]])[0]
+    region_enc = le_region_loaded.transform([p["region"]])[0]
+
+    # Construire le vecteur de features
+    features = [
+        p["age"],
+        sexe_enc,
+        p["temperature"],
+        p["tension_sys"],
+        int(p["toux"]),
+        int(p["fatigue"]),
+        int(p["maux_tete"]),
+        region_enc
+    ]
+
+    # Prédire
+    diagnostic = model_loaded.predict([features])[0]
+    probas = model_loaded.predict_proba([features])[0]
+
+    print(f"\n{p['nom']}")
+    print(f"    Diagnostic prédit : {diagnostic.upper()}")
+    print(f"    Probabilités :")
+    for classe, proba in zip(model_loaded.classes_, probas):
+        bar = "█" * int(proba * 30)
+        print(f"      {classe:8s} : {proba:.1%}  {bar}")
