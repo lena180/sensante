@@ -15,3 +15,6 @@ Thumbs . db
 # Fichiers temporaires matplotlib
 *.png
 !figures/*.png
+
+# cles API - NE JAMAIS COMMITER
+.env
