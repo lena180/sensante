@@ -1,4 +1,4 @@
-\# SenSante
+<!-- \# SenSante
 
 Assistant de pre - diagnostic medical pour le Senegal .
 
@@ -29,4 +29,14 @@ Fatimata Lena SECK - DUT 2 INFO - ESP/ UCAD
 \## Cours
 
 Integration de Modeles IA - Dr. El Hadji Bassirou TOURE
+ -->
+ ---
+title: Sensante
+emoji: 🌿
+colorFrom: green
+colorTo: blue
+sdk: docker
+pinned: false
+---
 
+# Sensante
