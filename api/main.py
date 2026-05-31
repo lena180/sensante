@@ -27,6 +27,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+@app.get("/")
+def root():
+    return {"status": "ok", "message": "SenSante API is running"}
 
 # Chargement modèle
 print("Chargement du modèle...")
