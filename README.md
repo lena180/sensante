@@ -7,10 +7,18 @@ sdk: docker
 pinned: false
 ---
 
-<!-- 
 # SenSante
-Assistant de pre-diagnostic medical pour le Senegal.
+Assistant pré-diagnostic médical pour le Sénégal.
+
+## Démo en ligne
+https://lna180-sensante.hf.space
+
+## Stack
+- **scikit-learn** — modèle ML
+- **FastAPI** — API REST
+- **Tailwind CSS** — frontend responsive
+- **Groq / Llama 3** — explication LLM
+- **Docker** — conteneurisation
 
 ## Auteur
-Fatimata Lena SECK - DUT 2 INFO - ESP/UCAD
--->
+Fatimata Lena SECK — DUT 2 INFO — ESP/UCAD — 2026
